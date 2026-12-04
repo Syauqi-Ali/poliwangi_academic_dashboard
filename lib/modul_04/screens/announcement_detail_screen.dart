@@ -122,38 +122,6 @@ class _AnnouncementDetailScreenState extends State<AnnouncementDetailScreen> {
       );
     }
 
-    // 3. STATE 3: EMPTY (Data tidak ditemukan)
-    if (widget.announcement == null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.search_off_rounded,
-                size: 64,
-                color: Color(0xFF94A3B8),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Pengumuman "${widget.announcement.title}" Tidak Ditemukan',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Kembali ke Daftar KRS'),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
     // 4. STATE 4: SUCCESS (Tampilkan Data Lengkap)
     final Announcement = widget.announcement;
     return SingleChildScrollView(
