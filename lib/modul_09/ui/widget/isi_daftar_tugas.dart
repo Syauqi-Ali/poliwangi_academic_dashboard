@@ -39,7 +39,7 @@ class IsiDaftarTugas extends StatelessWidget {
           children: [
             const Text('Data tidak dapat dimuat.'),
             TextButton(
-              onPressed: () => muat(Skenario.gagal),
+              onPressed: () => muat(Skenario.berhasil),
               child: const Text('Coba lagi'),
             ),
           ],

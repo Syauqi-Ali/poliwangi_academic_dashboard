@@ -20,6 +20,8 @@ class DetailBersamaLayar extends StatelessWidget {
       listenable: state,
       builder: (context, child) {
         final tugas = state.daftar[index];
+        final selesai = state.daftar.where((tugas) => tugas.selesai).length;
+        final total = state.daftar.length;
         return Scaffold(
           appBar: AppBar(title: const Text('Detail tugas')),
           body: ListView(
@@ -30,6 +32,7 @@ class DetailBersamaLayar extends StatelessWidget {
                 value: tugas.selesai,
                 onChanged: (_) => state.ubah(index),
               ),
+              Text('$selesai dari $total selesai'),
               if (tugas.lampiran != null) Text('Lampiran: ${tugas.lampiran}'),
             ],
           ),
