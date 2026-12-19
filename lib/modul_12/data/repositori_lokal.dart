@@ -25,7 +25,11 @@ class RepositoriLokal implements RepositoriTugas {
           RekamanTugas(i + 1, tugas),
       ];
     }
-    return dekodeDaftar(data);
+    try {
+      return dekodeDaftar(data);
+    } on FormatException {
+      throw StateError('Data tersimpan rusak.');
+    }
   }
 
   Future<void> _simpan(List<RekamanTugas> daftar) => _service.tulis(

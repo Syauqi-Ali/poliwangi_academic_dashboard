@@ -13,6 +13,7 @@
 migrate_working_dir/
 
 /test/modul_*
+!/test/modul_12/persistensi_test.dart
 
 # IntelliJ related
 *.iml
