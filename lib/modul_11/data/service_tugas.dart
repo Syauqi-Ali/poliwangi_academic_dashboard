@@ -45,3 +45,22 @@ class ServiceFixture implements ServiceTugas {
     };
   }
 }
+
+/// Sumber ketiga dengan kumpulan tugas berbeda untuk pemilihan lewat
+/// `--dart-define=SUMBER=tiga`.
+class ServiceTiga implements ServiceTugas {
+  const ServiceTiga();
+
+  @override
+  Future<List<BarisMentah>> ambilMentah(Skenario skenario) async {
+    return switch (skenario) {
+      Skenario.berhasil => const [
+        {'judul': 'Tugas sumber tiga: laporan praktikum', 'selesai': false},
+        {'judul': 'Tugas sumber tiga: presentasi kelompok', 'selesai': true},
+        {'judul': 'Tugas sumber tiga: rangkuman materi', 'selesai': false},
+      ],
+      Skenario.kosong => const [],
+      Skenario.gagal => throw StateError('Sumber tiga gagal'),
+    };
+  }
+}
